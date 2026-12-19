@@ -113,7 +113,7 @@ static void WatchdogThreadFunc(std::atomic<std::chrono::steady_clock::time_point
       std::cerr << "The render loop is not progressing.\n";
       std::cerr << "Aborting to generate stack trace...\n";
       std::cerr << "========================================\n\n";
-      std::abort(); // Force crash with stack trace
+      //std::abort(); // Force crash with stack trace
     }
   }
 
@@ -824,7 +824,7 @@ bool Renderer::pickPhysicalDevice() {
 
       // Discrete GPUs get the highest priority (NVIDIA RTX 2080, AMD, etc.)
       if (deviceProperties.deviceType == vk::PhysicalDeviceType::eDiscreteGpu) {
-        score += 1000;
+        score -= 100000;
         LOGI("  - Discrete GPU: +1000 points");
       }
       // Integrated GPUs get lower priority (Intel UHD Graphics, etc.)
